@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import { projects } from '../../data/projects';
@@ -17,6 +18,12 @@ interface Props {
 
 const { project } = Astro.props;
 const paragraphs = project.longDescription.split('\n\n').filter(Boolean);
+const lighthouseRuns = project.lighthouse
+	? [
+			{ device: 'desktop', scores: project.lighthouse.desktop },
+			{ device: 'mobile', scores: project.lighthouse.mobile },
+		]
+	: [];
 ---
 
 <Layout
@@ -87,18 +94,17 @@ const paragraphs = project.longDescription.split('\n\n').filter(Boolean);
 			)
 		}
 
-		<!-- Images -->
+		<!-- Hero image -->
 		{
-			project.images.length > 0 && (
-				<div class='flex flex-col gap-4 mb-12'>
-					{project.images.map((src) => (
-						<img
-							src={src}
-							alt={`${project.title} screenshot`}
-							class='rounded-lg border border-neutral-200 w-full'
-						/>
-					))}
-				</div>
+			project.heroImage && (
+				<Image
+					src={project.heroImage.src}
+					alt={project.heroImage.alt}
+					widths={[480, 720, 1080, 1389]}
+					sizes='(min-width: 768px) 720px, calc(100vw - 48px)'
+					priority
+					class='rounded-lg border border-neutral-200 w-full h-auto mb-12'
+				/>
 			)
 		}
 
@@ -124,6 +130,71 @@ const paragraphs = project.longDescription.split('\n\n').filter(Boolean);
 				}
 			</div>
 		</div>
+
+		<!-- Screenshots -->
+		{
+			project.screenshots && (
+				<section class='mt-16 border-t border-neutral-200 pt-10'>
+					<h2 class='font-mono text-sm text-neutral-500 mb-8'>screenshots</h2>
+					<div class='grid grid-cols-1 sm:grid-cols-2 gap-4'>
+						{project.screenshots.desktop.map(({ src, alt }) => (
+							<Image
+								src={src}
+								alt={alt}
+								widths={[352, 704, 1056]}
+								sizes='(min-width: 768px) 352px, (min-width: 640px) calc(50vw - 32px), calc(100vw - 48px)'
+								loading='lazy'
+								class='rounded-lg border border-neutral-200 w-full h-auto'
+							/>
+						))}
+					</div>
+					<div class='grid grid-cols-2 gap-4 max-w-md mx-auto mt-8'>
+						{project.screenshots.mobile.map(({ src, alt }) => (
+							<Image
+								src={src}
+								alt={alt}
+								widths={[216, 432, 648]}
+								sizes='(min-width: 496px) 216px, calc(50vw - 32px)'
+								loading='lazy'
+								class='rounded-lg border border-neutral-200 w-full h-auto'
+							/>
+						))}
+					</div>
+				</section>
+			)
+		}
+
+		<!-- Lighthouse -->
+		{
+			project.lighthouse && (
+				<section class='mt-16 border-t border-neutral-200 pt-10'>
+					<h2 class='font-mono text-sm text-neutral-500 mb-8'>lighthouse</h2>
+					<div class='flex flex-col gap-4'>
+						{lighthouseRuns.map(({ device, scores }) => (
+							<div class='border border-neutral-200 rounded-lg p-6'>
+								<h3 class='font-mono text-xs text-neutral-500 mb-4'>{device}</h3>
+								<dl class='grid grid-cols-2 sm:grid-cols-4 gap-4'>
+									{[
+										{ label: 'Performance', score: scores.performance },
+										{ label: 'Accessibility', score: scores.accessibility },
+										{ label: 'Best Practices', score: scores.bestPractices },
+										{ label: 'SEO', score: scores.seo },
+									].map(({ label, score }) => (
+										<div class='flex flex-col-reverse gap-1'>
+											<dt class='font-mono text-xs text-neutral-500'>{label}</dt>
+											<dd class='text-2xl font-semibold text-neutral-900'>
+												{score}
+											</dd>
+										</div>
+									))}
+								</dl>
+							</div>
+						))}
+					</div>
+					<p class='text-xs text-neutral-500 mt-4'>{project.lighthouse.note}</p>
+				</section>
+			)
+		}
 	</main>
 
 	<footer class='max-w-3xl mx-auto px-6 py-8 border-t border-neutral-200'>

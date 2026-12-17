@@ -1,31 +1,47 @@
 ---
+import { Image } from 'astro:assets';
+import type { ProjectImage } from '../data/projects';
+
 interface Props {
   title: string;
   description: string;
   tech: string[];
   slug: string;
   status?: string;
+  image?: ProjectImage;
 }
 
-const { title, description, tech, slug, status } = Astro.props;
+const { title, description, tech, slug, status, image } = Astro.props;
 ---
 
 <a
   href={`/projects/${slug}`}
-  class="block border border-neutral-200 rounded-lg p-6 hover:border-neutral-400 transition-colors duration-200"
+  class="flex flex-col sm:flex-row gap-6 border border-neutral-200 rounded-lg p-6 hover:border-neutral-400 transition-colors duration-200"
 >
-  <div class="flex items-start justify-between mb-3">
-    <h3 class="font-semibold text-neutral-900">{title}</h3>
-    {status && (
-      <span class="text-xs font-mono text-neutral-500 ml-2 shrink-0">{status}</span>
-    )}
-  </div>
-  <p class="text-sm text-neutral-500 leading-relaxed mb-4">{description}</p>
-  <div class="flex flex-wrap gap-2">
-    {tech.map((t) => (
-      <span class="text-xs font-mono bg-neutral-100 text-neutral-600 px-2 py-1 rounded">
-        {t}
-      </span>
-    ))}
+  {image && (
+    <Image
+      src={image.src}
+      alt={image.alt}
+      widths={[208, 416, 720]}
+      sizes="(min-width: 640px) 208px, calc(100vw - 98px)"
+      loading="lazy"
+      class="w-full sm:w-52 h-auto shrink-0 self-start rounded border border-neutral-200"
+    />
+  )}
+  <div class="min-w-0 flex-1">
+    <div class="flex items-start justify-between mb-3">
+      <h3 class="font-semibold text-neutral-900">{title}</h3>
+      {status && (
+        <span class="text-xs font-mono text-neutral-500 ml-2 shrink-0">{status}</span>
+      )}
+    </div>
+    <p class="text-sm text-neutral-500 leading-relaxed mb-4">{description}</p>
+    <div class="flex flex-wrap gap-2">
+      {tech.map((t) => (
+        <span class="text-xs font-mono bg-neutral-100 text-neutral-600 px-2 py-1 rounded">
+          {t}
+        </span>
+      ))}
+    </div>
   </div>
 </a>
