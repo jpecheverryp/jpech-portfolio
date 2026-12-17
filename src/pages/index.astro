@@ -96,17 +96,23 @@ import { featuredProjects, projects } from '../data/projects';
 								'Active Directory',
 								'Microsoft 365',
 								'Windows',
+								'macOS',
 								'Networking',
-								'ERP/WMS Support',
+								'Incident Response',
 							],
+						},
+						{
+							category: 'Business Systems',
+							items: ['ERP Administration', 'WMS Implementation', 'Tableau', 'AppSheet', 'Jotform'],
 						},
 						{ category: 'Languages', items: ['Go', 'TypeScript', 'Bash'] },
 						{ category: 'Backend', items: ['Node', 'REST'] },
 						{ category: 'Databases', items: ['PostgreSQL', 'MySQL', 'SQLite'] },
 						{
 							category: 'Cloud & Infrastructure',
-							items: ['Linux', 'Docker', 'Git', 'AWS', 'Azure', 'DigitalOcean'],
+							items: ['Linux', 'Docker', 'AWS', 'Azure', 'DigitalOcean'],
 						},
+						{ category: 'Dev Tools', items: ['Git', 'GitHub'] },
 						{ category: 'Frontend', items: ['Astro', 'TailwindCSS', 'HTMX'] },
 					].map(({ category, items }) => (
 						<div class='flex items-start gap-6'>
